@@ -1,0 +1,10 @@
+{
+  "name": "magpie-qwenwork-lowmem",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QwenWork provider for Magpie with a bounded-memory request encoder",
+  "type": "module",
+  "main": "./opencode.mjs",
+  "exports": { ".": "./opencode2.mjs" },
+  "license": "MIT"
+}

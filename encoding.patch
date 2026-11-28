@@ -1,0 +1,36 @@
+diff --git a/packages/qoder/index.mjs b/packages/qoder/index.mjs
+index f35af0e..344d1fa 100644
+--- a/packages/qoder/index.mjs
++++ b/packages/qoder/index.mjs
+@@ -223,0 +224,7 @@ const ALPHABET = "_doRTgHZBKcGVjlvpC,@aFSx#DPuNJme&i*MzLOEn)sUrthbf%Y^w.(kIQyXqW
++const BASE64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/="
++const SEGMENT_ALPHABET = ALPHABET + "$"
++const SEGMENT_BYTES = new Uint8Array(128)
++for (let i = 0; i < BASE64.length; i++) {
++  SEGMENT_BYTES[BASE64.charCodeAt(i)] = SEGMENT_ALPHABET.charCodeAt(i)
++}
++
+@@ -225,14 +232,6 @@ function segmentEncode(bytes) {
+-  let s = ""
+-  let acc = 0
+-  let nb = 0
+-  for (const b of bytes) {
+-    acc = ((acc << 8) | b) & 0xffffff
+-    nb += 8
+-    while (nb >= 6) {
+-      nb -= 6
+-      s += ALPHABET[(acc >> nb) & 63]
+-    }
+-  }
+-  if (nb > 0) s += ALPHABET[(acc << (6 - nb)) & 63]
+-  while (s.length % 4) s += "$"
+-  return s
++  const base64 = bytes.toString("base64")
++  // Write each output byte once: concatenating one character at a time
++  // builds millions of intermediate strings on Bun for large chat bodies.
++  const out = Buffer.allocUnsafe(base64.length)
++  for (let i = 0; i < out.length; i++) out[i] = SEGMENT_BYTES[base64.charCodeAt(i)]
++  return out.toString("ascii")
+@@ -4571 +4570 @@ export const protocol = { makePlugin, deviceSignIn, openapi, siteOf }
+-export const _internal = { spentOf, OUTPUT_CAPS, LEARNED_CAPS, outputCap, fetchListing, accountIdentity, deviceRefreshBody, qwenworkClientHeaders, freeView, maskPhone, phoneLabelOf, realEmailOf, orgOf, teamOf, cardNameOf, chatHeaders, machineOS, machineHostname, cosyHeaders, typedUnions, Splitter, campaignRuntime, RUNTIMES, campaignPage, campaignTarget, vpcInstance, vpcSite, dedicatedOrigin, dedicatedHost, dedicatedSite, lingmaRoots, lingmaDecode, lingmaSite, lingmaHeaders, LINGMA_MODELS, parseUsage, gfmt, when, failure, modelInfo, qoderBody, asAgentSDK, harnessComma, qoderMessages, kimiModel, cacheMarked, sessionOf, namedSession, taskOf, TASKS, TASK_MAX, TASK_IDLE, SESSION, SITES, decodeBody, events, QUEUE, queueState, queueReady }
++export const _internal = { spentOf, OUTPUT_CAPS, LEARNED_CAPS, outputCap, fetchListing, accountIdentity, deviceRefreshBody, qwenworkClientHeaders, freeView, maskPhone, phoneLabelOf, realEmailOf, orgOf, teamOf, cardNameOf, chatHeaders, machineOS, machineHostname, cosyHeaders, typedUnions, Splitter, campaignRuntime, RUNTIMES, campaignPage, campaignTarget, vpcInstance, vpcSite, dedicatedOrigin, dedicatedHost, dedicatedSite, lingmaRoots, lingmaDecode, lingmaSite, lingmaHeaders, LINGMA_MODELS, parseUsage, gfmt, when, failure, modelInfo, qoderBody, asAgentSDK, harnessComma, qoderMessages, kimiModel, cacheMarked, sessionOf, namedSession, taskOf, TASKS, TASK_MAX, TASK_IDLE, SESSION, SITES, encodeBody, decodeBody, events, QUEUE, queueState, queueReady }
