@@ -1,6 +1,6 @@
 {
   "name": "magpie-qwenwork-lowmem",
-  "version": "0.1.0",
+  "version": "0.2.84",
   "private": true,
   "description": "QwenWork provider for Magpie with a bounded-memory request encoder",
   "type": "module",
